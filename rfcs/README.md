@@ -38,4 +38,4 @@ A security fix that cannot wait is merged first and written up as an RFC afterwa
 
 | RFC | Title | Status |
 | --- | --- | --- |
-| — | No RFCs yet | — |
+| [0003](0003-threshold-signatures.md) | Threshold signatures with MuSig2 | Discussion |
