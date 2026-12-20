@@ -38,4 +38,4 @@ A security fix that cannot wait is merged first and written up as an RFC afterwa
 
 | RFC | Title | Status |
 | --- | --- | --- |
-| — | No RFCs yet | — |
+| [0006](0006-c-signing.md) | Signing through a KeyHandle in a compiled target | Discussion |
