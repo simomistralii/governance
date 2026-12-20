@@ -52,7 +52,16 @@ class CheckRfcsTest(unittest.TestCase):
 
     def index(self, row: str) -> None:
         readme = self.tmp / "rfcs" / "README.md"
-        text = readme.read_text(encoding="utf-8").replace("| — | No RFCs yet | — |", row)
+        text = readme.read_text(encoding="utf-8")
+        if "| — | No RFCs yet | — |" in text:
+            text = text.replace("| — | No RFCs yet | — |", row)
+        else:
+            # the placeholder is gone as soon as the repository has a real RFC, so
+            # the row goes after the last row of the table instead of relying on it
+            lines = text.splitlines()
+            last = max(i for i, line in enumerate(lines) if line.startswith("|"))
+            lines.insert(last + 1, row)
+            text = "\n".join(lines) + "\n"
         readme.write_text(text, encoding="utf-8")
 
     def test_repository_as_committed_is_clean(self) -> None:
