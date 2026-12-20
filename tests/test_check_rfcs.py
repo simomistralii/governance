@@ -40,6 +40,24 @@ class CheckRfcsTest(unittest.TestCase):
                 shutil.copytree(src, self.tmp / name)
             else:
                 shutil.copy(src, self.tmp / name)
+        # The fixtures are numbered 0001 and so is the repository's first real RFC,
+        # so the copy starts with no RFCs and the placeholder index row: a test
+        # about index handling must not depend on what the repository happens to
+        # contain today.
+        rfcs = self.tmp / "rfcs"
+        for path in rfcs.glob("[0-9][0-9][0-9][0-9]-*.md"):
+            path.unlink()
+        readme = rfcs / "README.md"
+        lines = [line for line in readme.read_text(encoding="utf-8").splitlines()
+                 if not line.startswith("| [")]
+        out = []
+        placed = False
+        for line in lines:
+            out.append(line)
+            if not placed and line.strip() == "| --- | --- | --- |":
+                out.append("| — | No RFCs yet | — |")
+                placed = True
+        readme.write_text("\n".join(out) + "\n", encoding="utf-8")
         self.old_root = check_rfcs.ROOT
         check_rfcs.ROOT = self.tmp
 
