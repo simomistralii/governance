@@ -38,4 +38,4 @@ A security fix that cannot wait is merged first and written up as an RFC afterwa
 
 | RFC | Title | Status |
 | --- | --- | --- |
-| — | No RFCs yet | — |
+| [0001](0001-node-method-allowlist.md) | A per-node method allowlist, and a read-only run | Discussion |
