@@ -38,4 +38,4 @@ A security fix that cannot wait is merged first and written up as an RFC afterwa
 
 | RFC | Title | Status |
 | --- | --- | --- |
-| — | No RFCs yet | — |
+| [0004](0004-spv-inclusion.md) | Bitcoin inclusion proofs, verified locally | Discussion |
