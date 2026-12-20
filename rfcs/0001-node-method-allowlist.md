@@ -4,7 +4,7 @@
 - **Author:** simomistralii
 - **Created:** 2026-12-20
 - **Labs affected:** uol (language surface, node declarations, raw_rpc), rpc-mesh (the layer that carries the call), indexer-lab (only in that its methods are named)
-- **Discussion:** this pull request
+- **Discussion:** https://github.com/simomistralii/governance/pull/1
 
 ## Summary
 
