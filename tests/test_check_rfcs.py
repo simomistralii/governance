@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import check_rfcs  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-GOOD = """# RFC 0001: Shared chain identifiers
+GOOD = """# RFC 0900: Shared chain identifiers
 
 - **Status:** Discussion
 - **Author:** someone
@@ -52,7 +52,14 @@ class CheckRfcsTest(unittest.TestCase):
 
     def index(self, row: str) -> None:
         readme = self.tmp / "rfcs" / "README.md"
-        text = readme.read_text(encoding="utf-8").replace("| — | No RFCs yet | — |", row)
+        text = readme.read_text(encoding="utf-8")
+        if "| — | No RFCs yet | — |" in text:
+            text = text.replace("| — | No RFCs yet | — |", row)
+        else:
+            lines = text.splitlines()
+            last = max(i for i, line in enumerate(lines) if line.startswith("|"))
+            lines.insert(last + 1, row)
+            text = "\n".join(lines) + "\n"
         readme.write_text(text, encoding="utf-8")
 
     def test_repository_as_committed_is_clean(self) -> None:
@@ -60,25 +67,25 @@ class CheckRfcsTest(unittest.TestCase):
         self.assertEqual(check_rfcs.main(), 0)
 
     def test_good_rfc_listed_in_index(self) -> None:
-        self.add_rfc("0001-shared-chain-ids.md")
-        self.index("| [0001](0001-shared-chain-ids.md) | Shared chain identifiers | Discussion |")
+        self.add_rfc("0900-shared-chain-ids.md")
+        self.index("| [0900](0900-shared-chain-ids.md) | Shared chain identifiers | Discussion |")
         self.assertEqual(check_rfcs.main(), 0)
 
     def test_missing_from_index(self) -> None:
-        self.add_rfc("0001-shared-chain-ids.md")
-        problems = check_rfcs.check_index({1: "Discussion"})
+        self.add_rfc("0900-shared-chain-ids.md")
+        problems = check_rfcs.check_index({900: "Discussion"})
         self.assertIn("missing from the index", problems[0])
 
     def test_index_status_mismatch(self) -> None:
-        self.index("| [0001](0001-x.md) | X | Accepted |")
-        problems = check_rfcs.check_index({1: "Discussion"})
+        self.index("| [0900](0900-x.md) | X | Accepted |")
+        problems = check_rfcs.check_index({900: "Discussion"})
         self.assertIn("listed as Accepted", problems[0])
 
     def test_number_mismatch_and_bad_status(self) -> None:
-        text = GOOD.replace("# RFC 0001", "# RFC 0002").replace("Discussion\n", "Maybe\n", 1)
-        self.add_rfc("0001-x.md", text)
-        problems, number, _ = check_rfcs.check_rfc(self.tmp / "rfcs" / "0001-x.md")
-        self.assertEqual(number, 1)
+        text = GOOD.replace("# RFC 0900", "# RFC 0901").replace("Discussion\n", "Maybe\n", 1)
+        self.add_rfc("0900-x.md", text)
+        problems, number, _ = check_rfcs.check_rfc(self.tmp / "rfcs" / "0900-x.md")
+        self.assertEqual(number, 900)
         joined = "\n".join(problems)
         self.assertIn("does not match the file name", joined)
         self.assertIn("status 'Maybe'", joined)
@@ -86,19 +93,19 @@ class CheckRfcsTest(unittest.TestCase):
     def test_missing_field_section_and_bad_date(self) -> None:
         text = GOOD.replace("- **Author:** someone\n", "").replace("## Security\nx\n", "")
         text = text.replace("2026-12-20", "yesterday")
-        self.add_rfc("0001-x.md", text)
-        problems, _, _ = check_rfcs.check_rfc(self.tmp / "rfcs" / "0001-x.md")
+        self.add_rfc("0900-x.md", text)
+        problems, _, _ = check_rfcs.check_rfc(self.tmp / "rfcs" / "0900-x.md")
         joined = "\n".join(problems)
         self.assertIn("missing header field 'Author'", joined)
         self.assertIn("missing section '## Security'", joined)
         self.assertIn("Created must be a date", joined)
 
     def test_unnumbered_must_be_draft_and_numbered_must_not(self) -> None:
-        self.add_rfc("0000-idea.md", GOOD.replace("0001", "0000"))
+        self.add_rfc("0000-idea.md", GOOD.replace("0900", "0000"))
         problems, _, _ = check_rfcs.check_rfc(self.tmp / "rfcs" / "0000-idea.md")
         self.assertIn("can only be a Draft", "\n".join(problems))
-        self.add_rfc("0003-y.md", GOOD.replace("0001", "0003").replace("Discussion\n", "Draft\n", 1))
-        problems, _, _ = check_rfcs.check_rfc(self.tmp / "rfcs" / "0003-y.md")
+        self.add_rfc("0903-y.md", GOOD.replace("0900", "0903").replace("Discussion\n", "Draft\n", 1))
+        problems, _, _ = check_rfcs.check_rfc(self.tmp / "rfcs" / "0903-y.md")
         self.assertIn("past Draft", "\n".join(problems))
 
     def test_bad_file_name(self) -> None:
@@ -108,9 +115,9 @@ class CheckRfcsTest(unittest.TestCase):
         self.assertIn("NNNN-short-title.md", problems[0])
 
     def test_duplicate_number(self) -> None:
-        self.add_rfc("0001-a.md")
-        self.add_rfc("0001-b.md")
-        self.index("| [0001](0001-a.md) | A | Discussion |")
+        self.add_rfc("0900-a.md")
+        self.add_rfc("0900-b.md")
+        self.index("| [0900](0900-a.md) | A | Discussion |")
         self.assertEqual(check_rfcs.main(), 1)
 
     def test_broken_relative_link(self) -> None:
