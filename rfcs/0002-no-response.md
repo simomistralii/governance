@@ -59,6 +59,23 @@ Add one step to "How it works", after step 5:
 The rule applies from the moment this RFC is accepted; RFCs opened before it keep
 their window and are subject to the same rule when it closes.
 
+## Design: how long a window is
+
+Five proposals each waiting a week is how a process turns into a queue nobody
+watches, so the length of the window should depend on what the proposal does:
+
+- **A proposal that changes or removes an existing behaviour or guarantee** keeps
+  the full 7-day discussion and 3-day final comment period. A guarantee that is
+  being traded away deserves a week of attention.
+- **A purely additive proposal** - a new type, builtin or function that nothing
+  existing depends on, and that weakens no refusal - may take a 3-day discussion
+  and a 2-day final comment period. The maintainer states which window applies when
+  the RFC is numbered, so the author knows from the first day and nobody has to
+  argue about it later.
+
+This is a process change, so it goes through this RFC rather than being applied by
+fiat: until 0002 is accepted, every proposal keeps the 7-day window.
+
 ## Security
 
 None directly. It changes who can be bound by inaction: with this rule, nobody is
