@@ -34,7 +34,7 @@ standard it implements, not against the code it replaces.
 
 ## Handling a report
 
-1. **Acknowledge** within 7 days (a goal), in the private advisory or by email.
+1. **Acknowledge** within 7 days (a goal), in the private advisory.
 2. **Assess** within 30 days (a goal): is it a vulnerability, which versions, how serious. Use
    CVSS where it fits and say so where it does not.
 3. **Fix privately** in the advisory's temporary fork, with a test that fails before the fix.

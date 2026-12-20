@@ -4,8 +4,8 @@ Every public repository under [github.com/simomistralii](https://github.com/simo
 these rules. The table lists the labs and where their own policy files live; where a lab has none,
 GitHub shows the default from [simomistralii/.github](https://github.com/simomistralii/.github).
 
-"Private reporting" is GitHub's private vulnerability reporting, checked on 2026-12-20. Where it
-is off, the **Report a vulnerability** button is missing and reporters fall back to email.
+"Private reporting" is GitHub's private vulnerability reporting, checked on 2026-12-20. It is the
+only reporting channel, so where it is off, a reporter has no private way in until it is turned on.
 
 | Lab | SECURITY.md | CONTRIBUTING.md | Private reporting |
 | --- | --- | --- | --- |
