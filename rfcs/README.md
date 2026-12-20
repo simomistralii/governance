@@ -38,4 +38,4 @@ A security fix that cannot wait is merged first and written up as an RFC afterwa
 
 | RFC | Title | Status |
 | --- | --- | --- |
-| — | No RFCs yet | — |
+| [0002](0002-no-response.md) | What happens when a proposal gets no response | Discussion |
