@@ -43,6 +43,18 @@ Add one step to "How it works", after step 5:
 >    comment period is a last call for objections, and if none comes the RFC may
 >    be `Accepted` - the maintainer answered, and the answer is recorded with its
 >    reasoning. What silence cannot do is decide anything on its own.
+>
+>    **A maintainer position counts as a response.** This rule exists so a
+>    proposal cannot be buried by being ignored, not so the maintainer can bury
+>    one by saying nothing and pointing at the silence: the end of the window has
+>    to produce a visible outcome either way. If the maintainer has stated a lean,
+>    the RFC moves to the final comment period and may be accepted. If the
+>    maintainer has said nothing, the RFC moves to `Withdrawn` with the reason
+>    recorded, which is a decision a reader can see and argue with.
+>
+>    **A refile starts a fresh window.** The clock does not carry over, and a
+>    proposal may be refiled once, so it can neither be kept alive indefinitely by
+>    refiling nor run out of window because the first attempt was badly timed.
 
 The rule applies from the moment this RFC is accepted; RFCs opened before it keep
 their window and are subject to the same rule when it closes.
@@ -73,8 +85,16 @@ the same windows, the same maintainer.
 
 ## Open questions
 
-- Should the window be extended automatically when a proposal is refiled, or does
-  the refile start a fresh 7 days? The RFC as written starts fresh.
-- Does a comment from the author alone count as a response? As written, no: the
-  rule asks for a comment and a maintainer position, and an author talking to
-  themselves is not a discussion.
+Both questions this RFC opened were answered in the discussion on the pull
+request and are now part of the design above:
+
+- a refile starts a fresh window, and is allowed once;
+- a maintainer position counts as a response, and the end of a window always
+  produces a visible outcome - `Accepted` after a stated lean, `Withdrawn` with a
+  reason after silence.
+
+What is left open, and deliberately: whether a comment from the author alone
+counts as a response. As written it does not, because the rule asks for a
+maintainer position or a discussion, and an author talking to themselves is
+neither. If the first few RFCs show that this is too strict for a one-person
+repository, that is a reason to revisit it with an RFC of its own.
