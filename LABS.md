@@ -21,6 +21,7 @@ only reporting channel, so where it is off, a reporter has no private way in unt
 | [registry-lab](https://github.com/simomistralii/registry-lab) | own | own | off |
 | [rpc-mesh](https://github.com/simomistralii/rpc-mesh) | own | own | off |
 | [indexer-lab](https://github.com/simomistralii/indexer-lab) | own | own | off |
+| [uol](https://github.com/simomistralii/uol) | own | default | off |
 
 ## Turning on private reporting
 
