@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/simomistralii/.github/blob/main/SECURITY.md
+    about: Privately, never in a public issue.

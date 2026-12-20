@@ -1,0 +1,23 @@
+name: RFC idea
+description: Float a change that spans several labs before writing a full RFC.
+labels: ["rfc-idea"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What goes wrong today, with an example.
+    validations:
+      required: true
+  - type: input
+    id: labs
+    attributes:
+      label: Labs affected
+      placeholder: registry-lab, rpc-mesh
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: The change you have in mind, in a few lines.
